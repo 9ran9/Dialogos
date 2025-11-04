@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <data>
+        <variable
+            name="viewModel"
+            type="com.example.dialogos.ui.deductive.DeductiveViewModel" />
+        <!--在这里使用view需要记得引入一下-->
+        <import type="android.view.View"/>
+    </data>
+
+
+
+    <androidx.coordinatorlayout.widget.CoordinatorLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        tools:context=".ui.deductive.DeductiveFragment">
+
+        <include
+            android:id="@+id/layout_empty_state"
+            layout="@layout/layout_empty_state"
+            visibility="@{viewModel.isEmptyState? View.VISIBLE : View.GONE}"
+            />
+        <include
+            android:id="@+id/layout_ready_state"
+            layout="@layout/layout_ready_state"
+            app:viewModel="@{viewModel}"
+            visibility="@{viewModel.isReadyToStartState? View.VISIBLE : View.GONE}"
+            />
+        <include
+            android:id="@+id/layout_chat_state"
+            layout="@layout/layout_chat_state"
+            visibility="@{viewModel.isChatState()? View.VISIBLE : View.GONE}"/>
+
+
+    </androidx.coordinatorlayout.widget.CoordinatorLayout>
+</layout>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<resources>
+    <declare-styleable name="FlexibleDragDrawerLayout">
+        <attr name="interceptMode" format="enum">
+            <enum name="edge" value="0" />
+            <enum name="half_screen" value="1" />
+            <enum name="full_screen" value="2" />
+        </attr>
+        <attr name="debugEnabled" format="boolean" />
+    </declare-styleable>
+
+</resources>

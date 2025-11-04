@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+        <variable
+            name="viewModel"
+            type="com.example.dialogos.ui.deductive.DeductiveViewModel" />
+        <import type="android.view.View"/>
+    </data>
+
+    <androidx.coordinatorlayout.widget.CoordinatorLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <!-- Scene Topic Input -->
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="24dp"
+                    app:helperText="为这次对话设置一个主题或场景">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/et_scene_topic"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="场景主题（例如：讨论人工智能的未来）"
+                        android:inputType="textCapSentences"
+                        android:text="@={viewModel.sceneTopicData}" />
+
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <!-- AI Characters List -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="参与对话的AI角色"
+                    android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
+                    android:layout_marginBottom="8dp" />
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rv_ai_characters"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="24dp"
+                    tools:listitem="@layout/item_ai_character_compact" />
+
+                <!-- Add More AI Button (only show if less than 2) -->
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_add_ai"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="24dp"
+                    android:onClick="@{}"
+                    android:text="添加AI角色"
+                    android:visibility="@{viewModel.aiCharacters.size &lt; 2 ? View.VISIBLE : View.GONE}"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                     />
+
+                <!-- 方法在VM中写好，然后直接在这里绑定调用 -->
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_start_scene"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:enabled="@{viewModel.canStarScene}"
+                    android:text="开始对话场景"
+                    style="@style/Widget.Material3.Button" />
+
+            </LinearLayout>
+
+        </ScrollView>
+
+    </androidx.coordinatorlayout.widget.CoordinatorLayout>
+</layout>

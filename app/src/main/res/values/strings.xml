@@ -1,0 +1,18 @@
+<resources>
+    <string name="app_name">Dialogos</string>
+
+    <!--创建角色-->
+    <string name="title_create_character">创建AI角色</string>
+    <string name="title_edit_character">编辑AI角色</string>
+    <string name="hint_character_name">角色名称（例如：哲学导师）</string>
+    <string name="hint_character_description">角色描述（简短介绍）</string>
+    <string name="hint_system_prompt">系统提示词（定义角色的性格、知识和说话风格）</string>
+    <string name="helper_system_prompt">例如：你是一个喜欢用苏格拉底式提问的哲学导师，善于引导思考而非直接给出答案。</string>
+    <string name="btn_cancel">取消</string>
+    <string name="btn_save">保存</string>
+    <string name="desc_edit_character">编辑角色</string>
+    <string name="desc_delete_character">删除角色</string>
+    <string name="desc_open_navigation">打开导航菜单</string>
+    <string name="desc_new_scene">创建新场景</string>
+
+</resources>

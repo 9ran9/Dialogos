@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/deductiveFragment"><!--确定初始碎片-->
+
+    <fragment
+        android:id="@+id/deductiveFragment"
+        android:name="com.example.dialogos.ui.deductive.DeductiveFragment"
+        android:label="Dialogos"
+        tools:layout="@layout/fragment_deductive">
+
+        <action
+            android:id="@+id/action_mainFragment_to_characterCreationFragment"
+            app:destination="@id/characterCreationFragment" />
+        <action
+            android:id="@+id/action_mainFragment_to_chatFragment"
+            app:destination="@id/chatFragment" />
+
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/characterCreationFragment"
+        android:name="com.example.dialogos.ui.character.CharacterCreationFragment"
+        android:label="创建角色"
+        tools:layout="@layout/fragment_character_creation">
+
+        <!--导航参数-->
+        <argument
+            android:name="characterToEdit"
+            app:argType="com.example.dialogos.logic.model.AICharacter"
+            android:defaultValue="@null"
+            app:nullable="true"
+            />
+    </fragment>
+
+    <fragment
+        android:id="@+id/chatFragment"
+        android:name="com.example.dialogos.ui.chat.ChatFragment"
+        android:label="对话"
+        tools:layout="@layout/fragment_chat">
+
+        <!--导航参数-->
+        <argument
+            android:name="scene"
+            app:argType="com.example.dialogos.logic.model.Scene"
+            android:defaultValue="@null"
+            app:nullable="true"
+            />
+
+    </fragment>
+
+
+</navigation>
